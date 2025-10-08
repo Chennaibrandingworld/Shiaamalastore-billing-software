@@ -1,0 +1,970 @@
+/* Vendor Bill Create Page Styles */
+.vendor-bill-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.page-title {
+  color: #333;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+.vendor-bill-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-section {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-section h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #444;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #555;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #fff;
+}
+
+.form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.amount-display {
+  padding: 10px 12px;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.amount-display.negative {
+  color: #e74c3c;
+}
+
+.amount-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+/* Items Section */
+.item-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: 10px;
+  align-items: flex-end;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed #ddd;
+}
+
+.remove-item-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+  height: 40px;
+  margin-bottom: 15px;
+}
+
+.remove-item-btn:hover {
+  background-color: #c0392b;
+}
+
+.remove-item-btn:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+}
+
+.add-item-btn {
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+  width: fit-content;
+}
+
+.add-item-btn:hover {
+  background-color: #27ae60;
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.submit-btn,
+.cancel-btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.submit-btn {
+  background-color: #4a90e2;
+  color: white;
+}
+
+.submit-btn:hover {
+  background-color: #3a7bc8;
+}
+
+.submit-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.cancel-btn {
+  background-color: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.cancel-btn:hover {
+  background-color: #e5e5e5;
+}
+
+.manual-edit-notice {
+  color: #666;
+  font-style: italic;
+  font-size: 12px;
+}
+
+/* Product Select Styles */
+.product-select-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-select-container select {
+  flex: 1;
+  min-width: 150px;
+}
+
+.add-product-btn {
+  padding: 8px 12px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.add-product-btn:hover {
+  background-color: #45a049;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 25px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .amount-section {
+    grid-template-columns: 1fr;
+  }
+
+  .item-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .submit-btn,
+  .cancel-btn {
+    width: 100%;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-actions button {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------vendor bill add end-------------------------------------- */
+/* ------------------------------------------vendor payment   -------------------------------------- */
+/* Payment Tabs */
+.payment-tabs {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.tab-button {
+  padding: 10px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 16px;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.tab-button.active {
+  color: #4a90e2;
+  border-bottom-color: #4a90e2;
+  font-weight: bold;
+}
+
+.tab-button:hover:not(.active) {
+  color: #333;
+  border-bottom-color: #ccc;
+}
+
+/* Bill Details Info */
+.bill-details-info {
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-radius: 4px;
+  margin-top: 10px;
+  border-left: 3px solid #6c757d;
+}
+
+.bill-details-info p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #495057;
+}
+
+/* Fetch Details Button */
+.fetch-details-btn {
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+  width: 100%;
+}
+
+.fetch-details-btn:hover {
+  background-color: #138496;
+}
+
+/* Vendor Balance Info */
+.vendor-balance-info {
+  background-color: #f0f8ff;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 15px 0;
+  border-left: 4px solid #4a90e2;
+}
+
+.vendor-balance-info h4 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.vendor-balance-info p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .payment-tabs {
+    flex-direction: column;
+  }
+
+  .tab-button {
+    width: 100%;
+    text-align: left;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+  }
+
+  .tab-button.active {
+    border-bottom: none;
+    border-left-color: #4a90e2;
+  }
+}
+/* ------------------------------------------vendor payment end-------------------------------------- */
+
+/* ------------------------------------------vendor bill list-------------------------------------- */
+/* Vendor Bill List Page Styles */
+.vendor-bill-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.vendor-bill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.vendor-bill-header h1 {
+  color: #333;
+  font-size: 24px;
+  margin: 0;
+}
+
+.add-bill-btn {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.add-bill-btn:hover {
+  background-color: #3a7bc8;
+}
+
+/* Filter Section */
+.filter-section {
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.filter-section h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.filter-group label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #555;
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.clear-filters-btn {
+  background-color: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  align-self: flex-end;
+  transition: background-color 0.3s;
+}
+
+.clear-filters-btn:hover {
+  background-color: #e5e5e5;
+}
+
+/* Table Styles */
+.vendor-bill-table-container {
+  overflow-x: auto;
+}
+
+.vendor-bill-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.vendor-bill-table th,
+.vendor-bill-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.vendor-bill-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #444;
+  position: sticky;
+  top: 0;
+}
+
+.vendor-bill-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+.amount {
+  font-family: monospace;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.note-cell {
+  max-width: 200px;
+}
+
+.note-content {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Action Buttons */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.view-btn,
+.edit-btn,
+.delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+  white-space: nowrap;
+}
+
+.view-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.view-btn:hover {
+  background-color: #2980b9;
+}
+
+.edit-btn {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #27ae60;
+}
+
+.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+/* Loading and No Data States */
+.loading-spinner,
+.no-data {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+/* Export Buttons */
+.export-button {
+  margin-top: 5px;
+}
+
+.vendorbill-export-btn-excel {
+  background-color: #1d6f42;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+  width: 100%;
+}
+
+.vendorbill-export-btn-excel:hover {
+  background-color: #165a35;
+}
+
+.vendorbill-export-btn-pdf {
+  background-color: #d33;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+  width: 100%;
+}
+
+.vendorbill-export-btn-pdf:hover {
+  background-color: #b11;
+}
+
+/* Totals Row */
+.vendor-bill-table tfoot {
+  background-color: #f5f5f5;
+  font-weight: bold;
+}
+
+.totals-row td {
+  padding: 12px 15px;
+  border-top: 2px solid #ddd;
+  border-bottom: none;
+}
+
+/* Make sure the totals row stays sticky if table is scrollable */
+.vendor-bill-table-container {
+  max-height: calc(100vh - 300px);
+  overflow-y: auto;
+  position: relative;
+}
+
+.vendor-bill-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.vendor-bill-table tfoot tr {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .vendor-bill-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vendor-bill-table th,
+  .vendor-bill-table td {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .view-btn,
+  .edit-btn,
+  .delete-btn {
+    width: 100%;
+  }
+}
+/* ------------------------------------------vendor bill  list end-------------------------------------- */
+
+/* ------------------------------------------vendor bill detail-------------------------------------- */
+/* 
+.vendor-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.vendor-info {
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.vendor-info h2 {
+  margin-top: 0;
+  color: #333;
+}
+
+.payment-history {
+  margin-top: 30px;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.payment-table th,
+.payment-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.payment-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #444;
+  position: sticky;
+  top: 0;
+}
+
+.amount {
+  text-align: right;
+  font-family: monospace;
+}
+
+.bill-row {
+  background-color: #f9f9f9;
+  font-weight: 500;
+}
+
+.bill-row td {
+  border-bottom: 2px solid #bbb;
+}
+
+.transaction-row td {
+  color: #555;
+}
+
+.no-data {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+}
+
+.error {
+  color: #e74c3c;
+}
+
+@media (max-width: 768px) {
+  .payment-table th,
+  .payment-table td {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .vendor-info {
+    padding: 10px;
+  }
+}
+
+
+.export-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.export-btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.export-btn-excel {
+  background-color: #1d6f42;
+  color: white;
+}
+
+.export-btn-excel:hover {
+  background-color: #165a35;
+}
+
+.export-btn-pdf {
+  background-color: #d33;
+  color: white;
+}
+
+.export-btn-pdf:hover {
+  background-color: #b11;
+}
+
+.clear-filters-btn {
+  background-color: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.clear-filters-btn:hover {
+  background-color: #e5e5e5;
+} */
+
+/* Vendor Detail Page Styles */
+.vendor-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.vendor-info {
+  background-color: #f5f5f5;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.vendor-info h2 {
+  margin-top: 0;
+  color: #333;
+}
+
+.payment-history {
+  margin-top: 30px;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.payment-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.payment-table th,
+.payment-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+.payment-table th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #444;
+  position: sticky;
+  top: 0;
+}
+
+.amount {
+  text-align: right;
+  font-family: monospace;
+}
+
+.bill-row {
+  background-color: #f9f9f9;
+  font-weight: 500;
+}
+
+.bill-row td {
+  border-bottom: 2px solid #bbb;
+}
+
+.transaction-row {
+  background-color: #fff;
+}
+
+.transaction-row td {
+  color: #555;
+}
+
+.no-data {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+}
+
+.error {
+  color: #e74c3c;
+}
+
+@media (max-width: 768px) {
+  .payment-table th,
+  .payment-table td {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .vendor-info {
+    padding: 10px;
+  }
+}
+
+/* Export buttons */
+.export-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.export-btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.export-btn-excel {
+  background-color: #1d6f42;
+  color: white;
+}
+
+.export-btn-excel:hover {
+  background-color: #165a35;
+}
+
+.export-btn-pdf {
+  background-color: #d33;
+  color: white;
+}
+
+.export-btn-pdf:hover {
+  background-color: #b11;
+}
+
+.clear-filters-btn {
+  background-color: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.clear-filters-btn:hover {
+  background-color: #e5e5e5;
+}

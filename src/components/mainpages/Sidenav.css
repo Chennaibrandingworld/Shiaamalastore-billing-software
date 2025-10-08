@@ -1,0 +1,167 @@
+.admin-sidebar {
+  width: 280px;
+  height: calc(100vh - 64px);
+  background-color: #ffffff;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+  position: fixed;
+  top: 64px;
+  left: 0;
+  padding: 1.5rem 1rem;
+  transition: transform 0.3s ease;
+  z-index: 90;
+  overflow-y: auto;
+}
+
+.admin-sidebar.collapsed {
+  width: 70px;
+  padding: 1.5rem 0.5rem;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+    width: 280px;
+    z-index: 99;
+  }
+
+  .admin-sidebar.mobile-visible {
+    transform: translateX(0);
+  }
+
+  .admin-sidebar.collapsed {
+    width: 280px;
+    padding: 1.5rem 1rem;
+  }
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  color: #64748b;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background-color: #f1f5f9;
+}
+
+.nav-link.active {
+  background-color: #eff6ff;
+  color: #3b82f6;
+}
+
+.nav-link .icon {
+  min-width: 20px;
+  margin-right: 0.75rem;
+}
+
+.admin-sidebar.collapsed .nav-link {
+  padding: 0.75rem;
+  justify-content: center;
+}
+
+.admin-sidebar.collapsed .nav-link .icon {
+  margin-right: 0;
+}
+
+.admin-sidebar.collapsed .nav-link span {
+  display: none;
+}
+/* Add these styles to your AdminStyles.css file */
+
+.nav-section-title {
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.course-link {
+  padding-left: 25px !important;
+  font-size: 14px;
+}
+
+.course-bullet {
+  margin-right: 8px;
+}
+
+.course-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-sidebar.collapsed .course-list-section {
+  display: none;
+}
+/* Add these to your existing Sidenav.css */
+
+/* Dropdown styles */
+.nav-dropdown {
+  margin-bottom: 0.5rem;
+}
+
+.dropdown-icon {
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding-left: 1rem;
+}
+
+.dropdown-content.open {
+  max-height: 200px; /* Adjust based on your content */
+}
+
+.nav-link.sub-item {
+  padding: 0.5rem 1rem;
+  margin-left: 1.5rem;
+  border-radius: 0.25rem;
+}
+
+.nav-link.sub-item .icon {
+  margin-right: 0.5rem;
+}
+
+/* Collapsed state styles */
+.admin-sidebar.collapsed .nav-link span,
+.admin-sidebar.collapsed .dropdown-icon {
+  display: none;
+}
+
+.admin-sidebar.collapsed .dropdown-content {
+  display: none;
+}
+
+.admin-sidebar.collapsed .nav-dropdown {
+  margin-bottom: 0;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .dropdown-content {
+    padding-left: 0.5rem;
+  }
+
+  .nav-link.sub-item {
+    margin-left: 1rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
