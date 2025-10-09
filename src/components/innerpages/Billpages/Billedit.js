@@ -16,6 +16,17 @@ const BillEdit = () => {
   const [isMobileView, setIsMobileView] = useState(false);
   const [isMobileSidebarVisible, setIsMobileSidebarVisible] = useState(false);
   const [dummyProducts, setDummyProducts] = useState([]);
+  // Add these state variables near your other state declarations
+  const [billDate, setBillDate] = useState(
+    new Date().toISOString().split("T")[0]
+  );
+  const [billTime, setBillTime] = useState(
+    new Date().toTimeString().slice(0, 5)
+  );
+  const [isDateModified, setIsDateModified] = useState(false);
+  const [isTimeModified, setIsTimeModified] = useState(false);
+  const user = JSON.parse(localStorage.getItem("user"));
+  const isAdmin = user?.role === "admin";
   const [newDummyProduct, setNewDummyProduct] = useState({
     productname: "",
     productname_ta: "",
@@ -120,6 +131,9 @@ const BillEdit = () => {
       noChanges: "No changes made",
       confirmUpdate: "Are you sure you want to update this bill?",
       adminOnly: "Only admin users can edit bills",
+      billDate: "Bill Date",
+      billTime: "Bill Time",
+      onlyAdminCanEdit: "Only admin can edit",
     },
     ta: {
       title: "பில் திருத்தவும்",
@@ -170,9 +184,26 @@ const BillEdit = () => {
       noChanges: "மாற்றங்கள் எதுவும் செய்யப்படவில்லை",
       confirmUpdate: "இந்த பில்லை புதுப்பிக்க விரும்புகிறீர்களா?",
       adminOnly: "நிர்வாக பயனர்கள் மட்டுமே பில்களைத் திருத்த முடியும்",
+      billDate: "பில் தேதி",
+      billTime: "பில் நேரம்",
+      onlyAdminCanEdit: "நிர்வாகி மட்டுமே திருத்த முடியும்",
     },
   };
-
+  // Add this useEffect to handle automatic date/time updates
+  useEffect(() => {
+    if (!isAdmin) {
+      // Non-admin users always get current date/time
+      const now = new Date();
+      setBillDate(now.toISOString().split("T")[0]);
+      setBillTime(now.toTimeString().slice(0, 5));
+    } else if (!isDateModified) {
+      // Admin users get current date if not manually modified
+      setBillDate(new Date().toISOString().split("T")[0]);
+    } else if (!isTimeModified) {
+      // Admin users get current time if not manually modified
+      setBillTime(new Date().toTimeString().slice(0, 5));
+    }
+  }, [isAdmin, isDateModified, isTimeModified]);
   // Fetch bill data on component mount
   useEffect(() => {
     const fetchBillData = async () => {
@@ -194,7 +225,14 @@ const BillEdit = () => {
         if (!billResponse.ok) {
           throw new Error(billData.detail || "Failed to fetch bill");
         }
-
+        // In fetchBillData function, after setting the bill state:
+        // Set bill date and time from the fetched data
+        if (billData.bill_date) {
+          setBillDate(billData.bill_date);
+        }
+        if (billData.bill_time) {
+          setBillTime(billData.bill_time.slice(0, 5)); // Extract HH:MM from HH:MM:SS
+        }
         // Convert items to products format
         const billProducts = billData.items
           ? billData.items.map((item) => ({
@@ -660,6 +698,32 @@ const BillEdit = () => {
   //     bill.payment_amount !== originalBill.payment_amount
   //   );
   // };
+  // const hasChanges = () => {
+  //   if (!originalBill) return false;
+
+  //   // Check if dummy items have changed
+  //   const originalDummyItems = originalBill.dummyitems || [];
+  //   const currentDummyItems = dummyProducts.map((item) => ({
+  //     productname: item.productname,
+  //     productname_ta: item.productname_ta,
+  //     quantity: item.quantity,
+  //     unit: item.unit,
+  //     unit_ta: item.unit_ta,
+  //     price: item.price,
+  //   }));
+
+  //   return (
+  //     JSON.stringify(bill.products) !== JSON.stringify(originalBill.products) ||
+  //     JSON.stringify(currentDummyItems) !==
+  //       JSON.stringify(originalDummyItems) ||
+  //     bill.customer !== originalBill.customer ||
+  //     bill.discount !== originalBill.discount ||
+  //     bill.discount_type !== (originalBill.discount_type || "none") ||
+  //     bill.payment_method !== originalBill.payment_method ||
+  //     bill.notes !== originalBill.notes ||
+  //     bill.payment_amount !== originalBill.payment_amount
+  //   );
+  // };
   const hasChanges = () => {
     if (!originalBill) return false;
 
@@ -674,6 +738,12 @@ const BillEdit = () => {
       price: item.price,
     }));
 
+    // Check date/time changes (only if admin modified them)
+    const dateChanged =
+      isAdmin &&
+      (billDate !== originalBill.bill_date ||
+        billTime !== originalBill.bill_time?.slice(0, 5));
+
     return (
       JSON.stringify(bill.products) !== JSON.stringify(originalBill.products) ||
       JSON.stringify(currentDummyItems) !==
@@ -683,10 +753,10 @@ const BillEdit = () => {
       bill.discount_type !== (originalBill.discount_type || "none") ||
       bill.payment_method !== originalBill.payment_method ||
       bill.notes !== originalBill.notes ||
-      bill.payment_amount !== originalBill.payment_amount
+      bill.payment_amount !== originalBill.payment_amount ||
+      dateChanged
     );
   };
-
   const updateBill = async () => {
     if (!hasChanges()) {
       Swal.fire({
@@ -716,6 +786,83 @@ const BillEdit = () => {
     setShowPaymentModal(true);
   };
 
+  // const submitBillWithPayment = async () => {
+  //   try {
+  //     const token = localStorage.getItem("access");
+
+  //     const updatedBill = {
+  //       ...bill,
+  //       payment_amount: tempPayment.amount,
+  //       payment_method: tempPayment.method,
+  //       balance: bill.total - tempPayment.amount,
+  //     };
+
+  //     const billData = {
+  //       customer: updatedBill.customer,
+  //       bill_type: updatedBill.bill_type,
+  //       products: updatedBill.products.map((product) => ({
+  //         product: product.id,
+  //         quantity: product.quantity,
+  //         price: Number(product.price),
+  //       })),
+  //       dummyitems: dummyProducts.map((product) => ({
+  //         productname: product.productname,
+  //         productname_ta: product.productname_ta,
+  //         quantity: product.quantity,
+  //         unit: product.unit,
+  //         unit_ta: product.unit_ta,
+  //         price: product.price,
+  //       })),
+  //       subtotal: Number(updatedBill.subtotal),
+  //       discount: Number(updatedBill.discount),
+  //       discount_type: updatedBill.discount_type,
+  //       tax: Number(updatedBill.tax),
+  //       total: Number(updatedBill.total),
+  //       payment_method: updatedBill.payment_method,
+  //       notes: updatedBill.notes,
+  //       payment_amount: Number(updatedBill.payment_amount),
+  //       balance: Number(updatedBill.balance),
+  //       payment_date: updatedBill.payment_date,
+  //     };
+
+  //     const response = await fetch(
+  //       `https://bill.shiaamalastore.com/api/api/bill/edit/branch_id=${branchId}/bill_id=${billId}/`,
+  //       {
+  //         method: "PUT",
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //           Authorization: `Bearer ${token}`,
+  //         },
+  //         body: JSON.stringify(billData),
+  //       }
+  //     );
+
+  //     const data = await response.json();
+
+  //     if (!response.ok) {
+  //       // Handle 403 Forbidden error specifically
+  //       if (response.status === 403) {
+  //         throw new Error("Only admin users can edit bills");
+  //       }
+  //       throw new Error(data.detail || "Failed to update bill");
+  //     }
+
+  //     setShowPaymentModal(false);
+  //     Swal.fire({
+  //       title: translations[language].successTitle,
+  //       text: `${translations[language].successText} - Bill ID: ${data.bill_id}`,
+  //       icon: "success",
+  //     }).then(() => {
+  //       navigate(`/billview/${data.bill_id}`);
+  //     });
+  //   } catch (error) {
+  //     Swal.fire({
+  //       title: translations[language].errorTitle,
+  //       text: error.message,
+  //       icon: "error",
+  //     });
+  //   }
+  // };
   const submitBillWithPayment = async () => {
     try {
       const token = localStorage.getItem("access");
@@ -725,11 +872,15 @@ const BillEdit = () => {
         payment_amount: tempPayment.amount,
         payment_method: tempPayment.method,
         balance: bill.total - tempPayment.amount,
+        bill_date: billDate, // Add date
+        bill_time: `${billTime}:00`, // Add time with seconds
       };
 
       const billData = {
         customer: updatedBill.customer,
         bill_type: updatedBill.bill_type,
+        bill_date: updatedBill.bill_date, // Include in API call
+        bill_time: updatedBill.bill_time, // Include in API call
         products: updatedBill.products.map((product) => ({
           product: product.id,
           quantity: product.quantity,
@@ -888,7 +1039,56 @@ const BillEdit = () => {
               </label>
             </div>
           </div>
+          {/* Bill Date & Time Section */}
+          <div className="bill-date-time-section">
+            <h4>Bill Date & Time</h4>
 
+            {/* Date Input */}
+            <div className="form-group">
+              <label>Bill Date</label>
+              <input
+                type="date"
+                value={billDate}
+                onChange={(e) => {
+                  if (isAdmin) {
+                    setBillDate(e.target.value);
+                    setIsDateModified(true);
+                  }
+                }}
+                disabled={!isAdmin}
+                className="date-input"
+                style={{ color: "black" }}
+              />
+              {!isAdmin && (
+                <small className="lock-notice">
+                  Only admin can modify date
+                </small>
+              )}
+            </div>
+
+            {/* Time Input */}
+            <div className="form-group">
+              <label>Bill Time</label>
+              <input
+                type="time"
+                value={billTime}
+                onChange={(e) => {
+                  if (isAdmin) {
+                    setBillTime(e.target.value);
+                    setIsTimeModified(true);
+                  }
+                }}
+                disabled={!isAdmin}
+                className="time-input"
+                style={{ color: "black" }}
+              />
+              {!isAdmin && (
+                <small className="lock-notice">
+                  Only admin can modify time
+                </small>
+              )}
+            </div>
+          </div>
           {/* Customer Section */}
           <div className="customer-section">
             <h3>{translations[language].customerDetails}</h3>
@@ -931,12 +1131,20 @@ const BillEdit = () => {
                       : customerDetails.address}
                   </span>
                 </div>
-                <div className="customer-detail-row">
+                {/* <div className="customer-detail-row">
                   <span className="detail-label">
                     {translations[language].lastBillingDate}:
                   </span>
                   <span className="detail-value">
                     {new Date(bill.payment_date).toLocaleString()}
+                  </span>
+                </div> */}
+                <div className="customer-detail-row">
+                  <span className="detail-label">
+                    {translations[language].lastBillingDate}:
+                  </span>
+                  <span className="detail-value">
+                    {new Date(`${billDate}T${billTime}`).toLocaleString()}
                   </span>
                 </div>
               </div>
